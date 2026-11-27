@@ -1,0 +1,109 @@
+.serene-header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: rgba(246, 242, 235, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.serene-header__inner {
+  width: 100%;
+  padding: 1.125rem var(--page-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.serene-header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.serene-header__nav-link {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease;
+}
+
+.serene-header__nav-link:hover {
+  color: var(--ink-primary);
+}
+
+.serene-header__wordmark {
+  justify-self: center;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: var(--ink-primary);
+  line-height: 1;
+}
+
+.serene-header__collection {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.serene-header__season {
+  color: var(--ink-muted);
+}
+
+.serene-header__divider {
+  color: var(--border-hairline);
+}
+
+.serene-header__capsule {
+  color: var(--ink-primary);
+  font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  .serene-header__inner {
+    padding: 1rem var(--page-gutter);
+    grid-template-columns: 1fr auto;
+  }
+
+  .serene-header__nav {
+    display: none;
+  }
+
+  .serene-header__wordmark {
+    justify-self: start;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .serene-header__inner {
+    padding: 0.9rem var(--page-gutter);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.35rem;
+  }
+
+  .serene-header__wordmark {
+    justify-self: center;
+  }
+
+  .serene-header__collection {
+    justify-self: center;
+    max-width: 100%;
+    font-size: 0.65rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+}

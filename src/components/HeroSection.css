@@ -1,0 +1,600 @@
+.serene-hero {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: calc(100svh - 66px);
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(
+    circle at 50% 48%,
+    var(--bg-alabaster) 0%,
+    var(--bg-ivory) 60%,
+    var(--bg-sand) 100%
+  );
+  overflow-x: hidden;
+}
+
+/* 5-Zone Architecture via 3-Column Grid (Left Info | Orbital Stage | Right Info) */
+.serene-hero__grid {
+  flex: 1;
+  width: 100%;
+  min-height: calc(100svh - 66px);
+  padding: 1.75rem var(--page-gutter);
+  display: grid;
+  grid-template-columns: minmax(240px, 285px) minmax(0, 1fr) minmax(240px, 285px);
+  grid-template-areas: 'left-info orbital right-info';
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.serene-hero__zone-left-info {
+  grid-area: left-info;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 25;
+}
+
+.serene-hero__zone-right-info {
+  grid-area: right-info;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  z-index: 25;
+}
+
+/* ──────────────────── Orbital Stage ──────────────────── */
+.serene-hero__orbital-stage {
+  grid-area: orbital;
+  justify-self: center;
+  min-width: 0;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: calc(100svh - 124px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  z-index: 5;
+}
+
+/* SVG orbit line */
+.serene-hero__orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.serene-hero__orbit-path {
+  fill: none;
+  stroke: rgba(31, 27, 24, 0.10);
+  stroke-width: 1;
+}
+
+/* Editorial Backdrop Headline */
+.serene-hero__backdrop-headline {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-size: clamp(2.75rem, 8.5vw, 9.75rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #1C1917;
+  opacity: 1;
+}
+
+.serene-hero__backdrop-headline span {
+  white-space: nowrap;
+}
+
+.serene-hero__backdrop-headline span:last-child {
+  font-style: italic;
+}
+
+/* ──────────────────── Central Model ──────────────────── */
+/*
+ * z-index: 10 — the orbit hook assigns rear cards 4..9 and front cards 11..16
+ * so the model naturally sits between them in the stage stacking context.
+ */
+.serene-hero__model-zone {
+  position: relative;
+  width: 100%;
+  height: 88%;
+  min-height: 520px;
+  max-height: calc(100svh - 104px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.serene-hero__model-img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.serene-hero__model-img--active {
+  opacity: 1;
+}
+
+/* ──────────────── Animated Orbit Cards ──────────────── */
+/*
+ * The orbit-cards container is the positioning reference for the hook.
+ * It is positioned behind the model (z-index auto) so individual card
+ * wrappers can receive per-card z-index from the animation loop.
+ */
+.serene-hero__orbit-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* No z-index here — let card wrappers participate in the stage stacking context */
+}
+
+/*
+ * Card wrappers are positioned by JS (transform + z-index).
+ * will-change: transform promotes each to its own GPU layer.
+ */
+.orbit-card__wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  /* z-index set by JS per frame */
+}
+
+.orbit-card {
+  pointer-events: auto;
+  width: 136px;
+  height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.6rem 0.65rem 0.65rem;
+  text-align: left;
+  background-color: rgba(251, 249, 245, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(31, 27, 24, 0.1);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.orbit-card--active {
+  border-color: rgba(31, 27, 24, 0.72);
+  background-color: rgba(251, 249, 245, 0.96);
+}
+
+.orbit-card--quiet:hover {
+  border-color: rgba(31, 27, 24, 0.35);
+}
+
+.orbit-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  border-bottom: 1px solid rgba(31, 27, 24, 0.08);
+  padding-bottom: 0.3rem;
+}
+
+.orbit-card__index {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  padding-top: 0.12rem;
+  flex-shrink: 0;
+}
+
+.orbit-card__name {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.orbit-card__media {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ────────────────── Information Panels ────────────────── */
+.serene-hero__collection-info,
+.serene-hero__now-wearing {
+  width: 100%;
+  padding: 1.15rem 1.25rem;
+  background-color: rgba(251, 249, 245, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hairline);
+}
+
+.serene-hero__look-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.serene-hero__look-number {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.serene-hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ink-primary);
+  margin-bottom: 0.5rem;
+}
+
+.serene-hero__description {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.serene-hero__summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 0.9rem;
+}
+
+.serene-hero__summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.serene-hero__summary-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.serene-hero__summary-value {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.serene-hero__summary-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-hairline);
+}
+
+/* ────────────────── Button Group ────────────────── */
+.serene-hero__button-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.serene-hero__bag-btn {
+  flex: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bg-alabaster);
+  background-color: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.serene-hero__bag-btn:hover {
+  background-color: transparent;
+  color: var(--ink-primary);
+}
+
+.serene-hero__next-btn {
+  flex: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  background-color: transparent;
+  border: 1px solid var(--ink-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.serene-hero__next-btn:hover {
+  background-color: var(--ink-primary);
+  color: var(--bg-alabaster);
+}
+
+.serene-hero__bag-count {
+  font-weight: 500;
+}
+
+/* ────────────────── Now Wearing Panel ────────────────── */
+.serene-hero__panel-eyebrow {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.serene-hero__panel-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.serene-hero__product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.serene-hero__product-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.serene-hero__product-name {
+  color: var(--ink-secondary);
+}
+
+.serene-hero__product-price {
+  color: var(--ink-primary);
+  font-weight: 400;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* ═════════════════════════ Responsive ═════════════════════════ */
+
+/* Compact Desktop */
+@media (max-width: 1360px) {
+  .serene-hero__grid {
+    padding: 1.5rem var(--page-gutter);
+    grid-template-columns: 235px minmax(0, 1fr) 235px;
+    gap: 1rem;
+  }
+
+  .orbit-card {
+    width: 122px;
+    height: 154px;
+    padding: 0.5rem 0.55rem;
+  }
+
+  .orbit-card__name {
+    font-size: 0.78rem;
+  }
+
+  .serene-hero__model-img {
+    max-width: 280px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1120px) {
+  .serene-hero,
+  .serene-hero__grid {
+    min-height: auto;
+  }
+
+  .serene-hero__grid {
+    padding: 1.5rem var(--page-gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'orbital orbital'
+      'left-info right-info';
+    gap: 1.5rem;
+  }
+
+  .serene-hero__orbital-stage {
+    min-height: 580px;
+    height: 580px;
+  }
+
+  .serene-hero__model-zone {
+    height: 86%;
+    min-height: 460px;
+  }
+
+  .serene-hero__model-img {
+    max-width: 260px;
+  }
+
+  .orbit-card {
+    width: 118px;
+    height: 148px;
+  }
+
+  .serene-hero__zone-left-info,
+  .serene-hero__zone-right-info {
+    justify-content: stretch;
+  }
+
+  .serene-hero__collection-info,
+  .serene-hero__now-wearing {
+    height: 100%;
+  }
+}
+
+/* Smaller Tablet */
+@media (max-width: 840px) {
+  .serene-hero__orbital-stage {
+    min-height: 510px;
+    height: 510px;
+  }
+
+  .serene-hero__model-zone {
+    min-height: 400px;
+  }
+
+  .serene-hero__model-img {
+    max-width: 220px;
+  }
+
+  .orbit-card {
+    width: 102px;
+    height: 132px;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .orbit-card__name {
+    font-size: 0.74rem;
+  }
+}
+
+/* Mobile — static horizontal scroll, no orbit */
+@media (max-width: 640px) {
+  .serene-hero__grid {
+    padding: 1.25rem var(--page-gutter) 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'orbital'
+      'right-info'
+      'left-info';
+    gap: 1.25rem;
+  }
+
+  .serene-hero__orbital-stage {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow: hidden;
+  }
+
+  .serene-hero__orbit-svg {
+    display: none;
+  }
+
+  .serene-hero__backdrop-headline {
+    font-size: clamp(2.5rem, 11vw, 3.25rem);
+    justify-content: flex-start;
+    padding-top: 0.25rem;
+    color: #1C1917;
+  }
+
+  .serene-hero__model-zone {
+    height: 430px;
+    min-height: 430px;
+    max-height: 58svh;
+  }
+
+  .serene-hero__model-img {
+    max-width: 78vw;
+  }
+
+  .serene-hero__orbit-cards {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    padding-bottom: 0.35rem;
+    pointer-events: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .orbit-card__wrapper {
+    position: static !important;
+    will-change: auto;
+    transform: none !important;
+    opacity: 1 !important;
+    z-index: auto !important;
+    flex: 0 0 128px;
+  }
+
+  .orbit-card {
+    position: static;
+    width: 128px;
+    height: 156px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Accessibility: reduced motion — no continuous orbit */
+@media (prefers-reduced-motion: reduce) {
+  .serene-hero__model-img,
+  .orbit-card,
+  .serene-hero__bag-btn,
+  .serene-hero__next-btn {
+    transition: none;
+  }
+
+  .orbit-card__wrapper {
+    will-change: auto;
+  }
+}

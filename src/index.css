@@ -1,0 +1,82 @@
+:root {
+  /* Warm Ivory & Beige Luxury Palette */
+  --bg-ivory: #f6f2eb;
+  --bg-alabaster: #fbf9f5;
+  --bg-sand: #ebe4d8;
+  --bg-card: rgba(251, 249, 245, 0.88);
+
+  --ink-primary: #1f1b18;
+  --ink-secondary: #5c534a;
+  --ink-muted: #8c8176;
+
+  --border-hairline: rgba(31, 27, 24, 0.12);
+  --border-card: rgba(31, 27, 24, 0.08);
+  --shadow-editorial: 0 18px 40px -16px rgba(31, 27, 24, 0.12);
+  --shadow-subtle: 0 8px 24px -10px rgba(31, 27, 24, 0.08);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Global Outer Layout Gutter */
+  --page-gutter: clamp(20px, 4vw, 72px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
